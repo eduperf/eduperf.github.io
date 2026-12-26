@@ -416,3 +416,54 @@ h1, h2, h3, h4, p { margin: 0; }
   .appel-flottant, .appel-flottant span { transition: none; }
   .menu, .menu::backdrop, .appel, .menu li a { transition: none; }
 }
+
+/* ---------- Les trois animations de l'accueil (mouvement.js) ----------
+   Les états de départ ne s'appliquent que si la page porte la classe « js » : sans script, rien ne change. */
+
+/* ---------- « Built to convert. » passe du teal au noir ---------- */
+.js .cover .geant { color: var(--teal); }
+.geant.encre { position: relative; align-self: flex-start; --p: 100; touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: ew-resize; }
+.encre-plein { position: absolute; inset: 0; color: var(--noir); clip-path: inset(-0.3em calc((100 - var(--p)) * 1%) -0.3em -0.3em); }
+.encre.plein .encre-plein { clip-path: none; }
+
+/* ---------- Le cercle de la méthode, qui tourne ---------- */
+.cycle-disque { position: relative; transition: transform 0.5s cubic-bezier(0.3, 0.75, 0.2, 1); }
+.cycle-anneau { transition: transform 0.8s cubic-bezier(0.3, 0.75, 0.2, 1), opacity 0.8s ease; }
+.cycle-centre { position: absolute; inset: 0; pointer-events: none; }
+.cycle-anneau text { fill: var(--noir); font-weight: 500; }
+.js .cycle { touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; }
+.js .cycle.glisse { cursor: grabbing; }
+.js .cycle-anneau text { fill: var(--anthracite); font-weight: 400; opacity: 0.6; cursor: pointer; transition: fill 0.4s ease, opacity 0.4s ease; }
+.js .cycle-anneau text.actif { fill: var(--noir); font-weight: 700; opacity: 1; }
+/* Sur ordinateur, les trois colonnes sont à l'écran : celle de l'étape en cours ressort. */
+@media (min-width: 40.01em) {
+  .js .methode .colonnes > div { cursor: pointer; transition: opacity 0.45s ease; }
+  .js .methode .colonnes > div:not(.actif) { opacity: 0.32; }
+}
+
+/* ---------- La toile d'évaluation : elle se trace, puis passe d'un appel à l'autre ---------- */
+.eval-moment, .eval-fleches { display: none; }
+.js .eval-moment { display: block; margin-bottom: 0.7rem; font: 500 0.9rem/1.5 var(--sans); }
+.js .eval-fleches { display: flex; gap: 0.25rem; margin: 0.9rem 0 0 -0.75rem; }
+.eval-fleches button { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--noir); cursor: pointer; }
+.eval-fleches button:hover, .eval-fleches button:focus-visible { color: var(--teal); }
+.eval-fleches button:disabled { color: var(--gris-teal); cursor: default; }
+.js .eval-toile { touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; }
+.js .eval-toile.glisse { cursor: grabbing; }
+.js .eval-toile svg { transition: transform 0.5s cubic-bezier(0.3, 0.75, 0.2, 1); }
+.js .eval-toile.glisse svg { transition: none; }
+.eval-moment, .eval-verdict { transition: opacity 0.2s ease; }
+.eval.change .eval-moment, .eval.change .eval-verdict { opacity: 0; }
+.eval-score strong { font-variant-numeric: tabular-nums; }
+.js .eval-anime .toile-grille > * { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .eval-anime .toile-noms text, .js .eval-anime .toile-forme, .js .eval-anime .toile-points { opacity: 0; }
+.js .eval-anime.joue .toile-grille > * { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s ease; }
+.js .eval-anime.joue .toile-grille > line { transition-delay: 0.25s; }
+.js .eval-anime.joue .toile-noms text { opacity: 1; transition: opacity 0.6s ease 0.5s; }
+.js .eval-anime.joue .toile-forme, .js .eval-anime.joue .toile-points { opacity: 1; transition: opacity 0.4s ease 0.7s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .cover .geant { color: var(--noir); }
+  .cycle-disque, .cycle-anneau, .js .cycle-anneau text, .js .methode .colonnes > div, .js .eval-toile svg, .eval-moment, .eval-verdict,
+  .js .eval-anime.joue .toile-grille > *, .js .eval-anime.joue .toile-noms text, .js .eval-anime.joue .toile-forme, .js .eval-anime.joue .toile-points { transition: none; }
+}
