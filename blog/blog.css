@@ -1,0 +1,79 @@
+/* Blog EduPerf : la liste, l'article et ses visuels. Les couleurs et les polices viennent de styles.css. */
+.blog .liste { padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem); }
+.article { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(3rem, 7vw, 6rem); }
+.article > article { max-width: 46rem; margin-inline: auto; }
+.fil { font-size: 0.95rem; margin-bottom: 1.25rem; }
+.fil a { text-underline-offset: 4px; }
+.fil a:hover, .corps a:hover { color: var(--teal); }
+.article-chapo { margin-top: 1.5rem; max-width: 40rem; font: 300 clamp(1.15rem, 1.7vw, 1.4rem)/1.4 var(--sans); letter-spacing: -0.01em; }
+.article-infos { margin-top: 1.25rem; font-size: 0.875rem; color: var(--anthracite); }
+
+.cartes { list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; }
+.cartes a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; text-decoration: none; }
+.cartes li + li { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.cartes img { aspect-ratio: 3 / 2; }
+.cartes .article-infos { margin: 0; }
+.cartes h2 { margin: 0.6rem 0 0.9rem; font: 300 clamp(1.6rem, 2.8vw, 2.4rem)/1.12 var(--sans); letter-spacing: -0.03em; text-wrap: balance; transition: color 0.2s ease; }
+.cartes a:hover h2, .cartes a:focus-visible h2 { color: var(--teal); }
+
+.corps { margin-top: clamp(2.25rem, 5vw, 3.5rem); font-size: 1.125rem; line-height: 1.65; }
+.corps > p, .corps > ul, .corps > ol { margin: 0 0 1.15em; }
+.corps h2 { margin: 2.2em 0 0.7em; font: 400 clamp(1.45rem, 2.4vw, 1.85rem)/1.2 var(--sans); letter-spacing: -0.025em; text-wrap: balance; }
+.corps ul, .corps ol { padding-left: 1.3em; }
+.corps li + li { margin-top: 0.65em; }
+.corps li::marker { color: var(--teal); }
+.corps strong { font-weight: 600; }
+.corps a { text-underline-offset: 3px; }
+.corps table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.corps th, .corps td { padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--gris-teal); text-align: left; vertical-align: top; }
+.corps th { font-weight: 500; }
+.tableau { margin: -1.25rem 0 2rem; font-size: 0.95rem; }
+.tableau summary { cursor: pointer; color: var(--anthracite); padding-block: 0.5rem; }
+.tableau summary:hover { color: var(--teal); }
+
+/* ---------- Visuels ---------- */
+.visuel { margin: 2.25rem 0 2.5rem; padding-block: 1.5rem; border-block: 1px solid var(--gris-teal); line-height: 1.4; }
+.visuel figcaption { margin-bottom: 1.25rem; font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; }
+.v-legende { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-bottom: 0.75rem; font-size: 0.85rem; color: var(--anthracite); }
+.v-legende i { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.45rem; border-radius: 2px; vertical-align: -1px; }
+.visuel .plein { background: var(--teal); }
+.visuel .perdu { background: var(--teal-light); }
+.v-ligne, .v-ecart { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) 4rem; align-items: center; gap: 1rem; width: 100%; min-height: 2.75rem; }
+.v-ligne { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
+.v-ligne.actif .v-nom, .v-ligne.actif .v-val { font-weight: 600; }
+.v-ligne:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.v-piste { position: relative; height: 1.25rem; }
+.v-piste i { position: absolute; inset: 0 auto 0 0; width: var(--v); border-radius: 0 4px 4px 0; }
+.v-val { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.v-note { margin-top: 1rem; font-size: 0.95rem; color: var(--anthracite); min-height: 2.8em; }
+
+.v-axe { position: relative; height: 1.25rem; }
+.v-axe::before { content: ""; position: absolute; left: 50%; top: -0.75rem; bottom: -0.75rem; width: 1px; background: var(--anthracite); opacity: 0.45; }
+.v-axe i { position: absolute; top: 0; bottom: 0; width: var(--v); }
+.v-axe .moins { right: 50%; background: var(--anthracite); border-radius: 4px 0 0 4px; }
+.v-axe .plus { left: calc(50% + 1px); background: var(--teal); border-radius: 0 4px 4px 0; }
+
+.v-reglage { display: flex; justify-content: space-between; align-items: baseline; }
+.v-reglage output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.v-simu input { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--teal); cursor: pointer; }
+.v-resultats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 0.75rem; }
+.v-resultats strong { display: block; font: 300 clamp(2.4rem, 6vw, 3.6rem)/1 var(--sans); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.v-resultats span { display: block; margin-top: 0.5rem; font-size: 0.95rem; }
+html:not(.js) .v-simu input { display: none; }
+
+/* Les barres se déploient quand on arrive dessus. Sans script, elles sont déjà complètes. */
+.js .visuel .v-piste i, .js .visuel .v-axe i { width: 0; transition: width 0.9s cubic-bezier(0.3, 0.75, 0.2, 1); }
+.js .visuel.vu .v-piste i, .js .visuel.vu .v-axe i { width: var(--v); }
+.js .visuel .v-ligne:nth-of-type(2) i { transition-delay: 0.12s; }
+.js .visuel .v-ligne:nth-of-type(3) i { transition-delay: 0.24s; }
+.js .visuel .v-ligne:nth-of-type(4) i { transition-delay: 0.36s; }
+.js .visuel .v-ligne:nth-of-type(5) i { transition-delay: 0.48s; }
+@media (prefers-reduced-motion: reduce) { .js .visuel i { transition: none !important; } }
+
+@media (max-width: 40em) {
+  .cartes a { grid-template-columns: minmax(0, 1fr); }
+  .v-ligne { grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 1rem; padding-block: 0.45rem; }
+  .v-ligne .v-piste { grid-column: 1 / -1; grid-row: 2; }
+  .v-ecart { grid-template-columns: 6.5rem minmax(0, 1fr) 3.6rem; gap: 0.6rem; font-size: 0.95rem; }
+  .corps { font-size: 1.0625rem; }
+}
