@@ -1,7 +1,8 @@
 /* EduPerf — les trois animations de la page d'accueil.
    1) « Built to convert. » passe du teal au noir, de gauche à droite ; on peut le faire avancer au doigt.
    2) Le cercle de la méthode tourne d'un cran par étape ; sur téléphone, il suit le défilement des colonnes.
-   3) La toile d'évaluation se trace, puis passe d'un appel à l'autre : les notes évoluent.
+   3) La toile d'évaluation se trace quand on arrive dessus, puis passe d'un appel à l'autre : les notes évoluent.
+      On revient d'un appel à l'autre en glissant sur la toile ou sur la note.
    Sans ce script, la page s'affiche comme avant : rien n'est caché tant que la classe « js » n'est pas posée. */
 (function () {
   'use strict';
@@ -28,11 +29,11 @@
   }
 
   /* Lance « jouer » la première fois que le bloc est assez visible. */
-  function entree(bloc, seuil, jouer) {
+  function entree(bloc, seuil, jouer, marge) {
     if (!('IntersectionObserver' in window)) { jouer(); return; }
     var vu = new IntersectionObserver(function (entrees) {
       if (entrees[0].isIntersecting) { vu.disconnect(); jouer(); }
-    }, { threshold: seuil });
+    }, { threshold: seuil, rootMargin: marge || '0px' });
     vu.observe(bloc);
   }
 
@@ -217,12 +218,12 @@
     var zone = bloc && bloc.querySelector('.eval-toile'), svg = zone && zone.querySelector('svg');
     var forme = svg && svg.querySelector('.toile-forme');
     var appels = bloc ? liste(bloc, '.eval-appels li').map(function (li) {
-      return { moment: li.getAttribute('data-moment'), note: +li.getAttribute('data-note'), verdict: li.textContent,
+      return { note: +li.getAttribute('data-note'), verdict: li.textContent,
                v: li.getAttribute('data-v').split(',').map(Number) };
     }) : [];
     if (!forme || appels.length < 2) return;
     var points = liste(svg, '.toile-points circle');
-    var moment = bloc.querySelector('.eval-moment'), note = bloc.querySelector('.eval-score strong'), verdict = bloc.querySelector('.eval-verdict');
+    var grille = bloc.querySelector('.eval-grille'), note = bloc.querySelector('.eval-score strong'), verdict = bloc.querySelector('.eval-verdict');
     var fleches = liste(bloc, '.eval-fleches button');
     var v = [0, 0, 0, 0, 0, 0], n = 0, rang = -1, arret = null, attentes = [];
 
@@ -235,7 +236,7 @@
       points.forEach(function (c, k) { c.setAttribute('cx', pts[k][0]); c.setAttribute('cy', pts[k][1]); });
       note.textContent = Math.round(n);
     }
-    function ecrire(a) { moment.textContent = a.moment; verdict.textContent = a.verdict; }
+    function ecrire(a) { verdict.textContent = a.verdict; }
     function montrer(k, duree) {
       k = borne(k, 0, appels.length - 1);
       fleches.forEach(function (b) { var suivant = k + (+b.getAttribute('data-sens')); b.disabled = suivant < 0 || suivant > appels.length - 1; });
@@ -254,7 +255,8 @@
     function oublier() { attentes.forEach(clearTimeout); attentes = []; bloc.classList.remove('change'); }
     function pas(sens) { var ici = rang < 0 ? 0 : rang; oublier(); bloc.classList.add('joue'); ecrire(appels[ici]); montrer(ici + sens); }
 
-    glisser(zone, {
+    /* Le geste part de la toile comme de la note : toute la grille se fait glisser. */
+    glisser(grille, {
       bouge: function (dx) { svg.style.transform = 'perspective(900px) rotateY(' + borne(dx / 7, -20, 20).toFixed(2) + 'deg)'; },
       fin: function (dx) { svg.style.transform = ''; if (Math.abs(dx) > 40) pas(dx < 0 ? 1 : -1); }
     });
@@ -264,12 +266,13 @@
     if (calme) { bloc.classList.add('joue'); montrer(appels.length - 1); return; }
     ecrire(appels[0]); tracer();
     fleches.forEach(function (b) { b.disabled = true; });
-    entree(bloc, 0.35, function () {
+    /* Départ quand la note est entièrement à l'écran, un peu au-dessus du bas : on voit l'animation depuis son début. */
+    entree(note, 1, function () {
       bloc.classList.add('joue');
       /* La toile se trace, puis les appels se suivent : on finit sur le dernier, celui que la page montre sans script. */
       attentes.push(setTimeout(function () { montrer(0, 900); }, 800));
       attentes.push(setTimeout(function () { montrer(1); }, 2500));
       attentes.push(setTimeout(function () { montrer(2); }, 4100));
-    });
+    }, '0px 0px -12% 0px');
   })();
 })();

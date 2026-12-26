@@ -442,18 +442,18 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 
 /* ---------- La toile d'évaluation : elle se trace, puis passe d'un appel à l'autre ---------- */
-.eval-moment, .eval-fleches { display: none; }
-.js .eval-moment { display: block; margin-bottom: 0.7rem; font: 500 0.9rem/1.5 var(--sans); }
+.eval-fleches { display: none; }
 .js .eval-fleches { display: flex; gap: 0.25rem; margin: 0.9rem 0 0 -0.75rem; }
 .eval-fleches button { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--noir); cursor: pointer; }
 .eval-fleches button:hover, .eval-fleches button:focus-visible { color: var(--teal); }
 .eval-fleches button:disabled { color: var(--gris-teal); cursor: default; }
-.js .eval-toile { touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; }
-.js .eval-toile.glisse { cursor: grabbing; }
+/* On passe d'un appel à l'autre en glissant sur la toile comme sur la note. */
+.js .eval-grille { touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; }
+.js .eval-grille.glisse { cursor: grabbing; }
 .js .eval-toile svg { transition: transform 0.5s cubic-bezier(0.3, 0.75, 0.2, 1); }
-.js .eval-toile.glisse svg { transition: none; }
-.eval-moment, .eval-verdict { transition: opacity 0.2s ease; }
-.eval.change .eval-moment, .eval.change .eval-verdict { opacity: 0; }
+.js .eval-grille.glisse .eval-toile svg { transition: none; }
+.eval-verdict { transition: opacity 0.2s ease; }
+.eval.change .eval-verdict { opacity: 0; }
 .eval-score strong { font-variant-numeric: tabular-nums; }
 .js .eval-anime .toile-grille > * { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .js .eval-anime .toile-noms text, .js .eval-anime .toile-forme, .js .eval-anime .toile-points { opacity: 0; }
@@ -464,6 +464,6 @@ h1, h2, h3, h4, p { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .js .cover .geant { color: var(--noir); }
-  .cycle-disque, .cycle-anneau, .js .cycle-anneau text, .js .methode .colonnes > div, .js .eval-toile svg, .eval-moment, .eval-verdict,
+  .cycle-disque, .cycle-anneau, .js .cycle-anneau text, .js .methode .colonnes > div, .js .eval-toile svg, .eval-verdict,
   .js .eval-anime.joue .toile-grille > *, .js .eval-anime.joue .toile-noms text, .js .eval-anime.joue .toile-forme, .js .eval-anime.joue .toile-points { transition: none; }
 }
