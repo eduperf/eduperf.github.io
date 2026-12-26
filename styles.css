@@ -111,9 +111,9 @@ h1, h2, h3, h4, p { margin: 0; }
 .c-c { grid-column: 6 / 13; grid-row: 3; aspect-ratio: 4 / 3; margin-top: -36%; z-index: 2; }
 .c-texte { grid-column: 1 / 6; grid-row: 3; align-self: end; padding: 1.5rem 1rem 0 0; }
 .c-texte p { font: 300 clamp(1.1rem, 1.55vw, 1.4rem)/1.3 var(--sans); letter-spacing: -0.01em; }
-/* Signature de la couverture : le portrait, petit et rond, à gauche du nom */
-.c-signe { display: flex; align-items: center; gap: 0.7rem; margin-top: 1rem; }
-.c-signe img { flex: none; width: 3rem; height: 3rem; border-radius: 50%; }
+/* Signature de la couverture : le portrait, carré comme les autres photos, à gauche du nom */
+.c-signe { display: flex; align-items: center; gap: 0.8rem; margin-top: 1.1rem; }
+.c-signe img { flex: none; width: 4.5rem; height: 4.5rem; }
 .c-texte small { display: block; font: 600 0.75rem/1.3 var(--sans); }
 
 /* ---------- Ce que je fais ---------- */
@@ -290,6 +290,7 @@ h1, h2, h3, h4, p { margin: 0; }
   .c-texte { padding-right: 0.5rem; }
   /* Téléphone : la colonne est étroite, la signature tient sur une ligne et déborde sous la photo voisine */
   .c-signe small { white-space: nowrap; }
+  .c-signe img { width: 3.5rem; height: 3.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html, .colonnes, .chiffres { scroll-behavior: auto; }
