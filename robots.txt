@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eduperf.com/sitemap.xml
