@@ -226,6 +226,12 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .chiffres li > strong { display: block; font: 300 clamp(2.6rem, 5.2vw, 4.6rem)/1 var(--sans); letter-spacing: -0.045em; white-space: nowrap; }
 .chiffres li > span { display: block; margin-top: 0.8rem; max-width: 19rem; font-size: 0.95rem; line-height: 1.4; }
+/* Sur ordinateur, les cinq chiffres tiennent sur une seule ligne. */
+@media (min-width: 60.01em) {
+  .chiffres { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 2.5rem); }
+  .chiffres li > strong { font-size: clamp(2rem, 3.2vw, 3.1rem); }
+  .chiffres li > span { font-size: 0.9rem; }
+}
 .etapes { list-style: none; display: grid; grid-auto-rows: 1fr; padding: 0; margin: clamp(2.5rem, 5vw, 4.5rem) 0 0; border-bottom: 1px solid var(--gris-teal); }
 .etapes li {
   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr) minmax(0, 1.35fr);
