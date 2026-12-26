@@ -124,6 +124,9 @@ h1, h2, h3, h4, p { margin: 0; }
 .menu-bouton { grid-column: 1; justify-self: start; min-height: 2.75rem; }
 .menu-bouton:hover, .menu-bouton:focus-visible, .menu-fermer:hover, .menu-fermer:focus-visible { color: var(--teal); }
 .menu-bouton svg, .menu-fermer svg { flex: none; }
+/* Sur téléphone, le choix de langue devient une petite terre à côté du téléphone */
+.langue-mobile { display: none; align-items: center; gap: 0.3rem; min-height: 2.75rem; color: var(--noir); font: 500 0.8rem/1 var(--sans); letter-spacing: 0.04em; text-decoration: none; }
+.langue-mobile svg { flex: none; }
 
 /* Le menu : un panneau blanc qui vient de la gauche et couvre une partie de l'écran */
 .menu {
@@ -383,10 +386,10 @@ h1, h2, h3, h4, p { margin: 0; }
   .parcours-haut { align-items: start; }
 }
 @media (max-width: 40em) {
-  .top .appel { width: 2.75rem; height: 2.75rem; justify-content: flex-end; }
+  .top .appel { height: 2.75rem; justify-content: flex-end; }
   .top .appel span, .menu-bouton span { display: none; }
-  /* Le choix de langue passe dans le menu, seulement sur les pages qui ont un menu qui fonctionne */
-  @supports selector(:popover-open) { .menu-bouton ~ .top-droite .langues { display: none; } }
+  .top .langues:has(+ .langue-mobile) { display: none; }
+  .langue-mobile { display: inline-flex; }
   .methode-haut, .eval-grille { grid-template-columns: minmax(0, 1fr); }
   /* Téléphone : une seule colonne de la méthode à l'écran, on passe à la suivante en glissant le doigt ou par la flèche */
   .colonnes {
