@@ -124,9 +124,12 @@ h1, h2, h3, h4, p { margin: 0; }
 .menu-bouton { grid-column: 1; justify-self: start; min-height: 2.75rem; }
 .menu-bouton:hover, .menu-bouton:focus-visible, .menu-fermer:hover, .menu-fermer:focus-visible { color: var(--teal); }
 .menu-bouton svg, .menu-fermer svg { flex: none; }
-/* Sur téléphone, le choix de langue devient une petite terre à côté du téléphone */
-.langue-mobile { display: none; align-items: center; gap: 0.3rem; min-height: 2.75rem; color: var(--noir); font: 500 0.8rem/1 var(--sans); letter-spacing: 0.04em; text-decoration: none; }
+/* Dans l'en-tête, le choix de langue est une petite terre à côté du téléphone ; le FR / EN en texte reste dans le menu
+   et sur les pages sans terre (mentions légales) */
+.top .langues:has(+ .langue-mobile) { display: none; }
+.langue-mobile { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.75rem; color: var(--noir); font: 500 0.8rem/1 var(--sans); letter-spacing: 0.04em; text-decoration: none; }
 .langue-mobile svg { flex: none; }
+.langue-mobile:hover, .langue-mobile:focus-visible { color: var(--teal); }
 
 /* Le menu : un panneau blanc qui vient de la gauche et couvre une partie de l'écran */
 .menu {
@@ -388,8 +391,6 @@ h1, h2, h3, h4, p { margin: 0; }
 @media (max-width: 40em) {
   .top .appel { height: 2.75rem; justify-content: flex-end; }
   .top .appel span, .menu-bouton span { display: none; }
-  .top .langues:has(+ .langue-mobile) { display: none; }
-  .langue-mobile { display: inline-flex; }
   .methode-haut, .eval-grille { grid-template-columns: minmax(0, 1fr); }
   /* Téléphone : une seule colonne de la méthode à l'écran, on passe à la suivante en glissant le doigt ou par la flèche */
   .colonnes {
