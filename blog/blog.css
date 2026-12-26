@@ -83,7 +83,7 @@ html:not(.js) .v-simu input { display: none; }
   .v-ligne .v-piste { grid-column: 1 / -1; grid-row: 2; }
   .v-ecart { grid-template-columns: 6.5rem minmax(0, 1fr) 3.6rem; gap: 0.6rem; font-size: 0.95rem; }
   .corps { font-size: 1.0625rem; }
-  .corps table { font-size: 0.875rem; }
+  .corps table { font-size: 0.8125rem; }
 }
 
 /* La semaine comparée à l'objectif : la barre est le résultat, le trait vertical l'objectif, le rond la semaine précédente. */
@@ -98,3 +98,8 @@ html:not(.js) .v-simu input { display: none; }
 .v-temps button.actif { background: var(--teal); color: var(--blanc); font-weight: 700; font-size: 1.2rem; }
 .v-temps button:focus-visible { outline: 2px solid var(--noir); outline-offset: 2px; }
 .v-revue .v-note { min-height: 1.4em; }
+/* Une case par discussion ouverte */
+.v-points { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 4px; }
+.v-points i { aspect-ratio: 1; border-radius: 3px; }
+.v-contrats .v-note { min-height: 0; }
+@media (max-width: 40em) { .v-points { grid-template-columns: repeat(8, minmax(0, 1fr)); max-width: 18rem; } }

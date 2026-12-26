@@ -30,6 +30,18 @@
     document.getElementById('petits-note').textContent = 'Une seule inscription de plus ajoute ' + dec(100 / rdv) + (100 / rdv >= 2 ? ' points.' : ' point.');
   });
 
+  // Leads × taux d'inscription, comparé à l'objectif de 240 inscriptions.
+  var leads = document.getElementById('obj-leads'), taux = document.getElementById('obj-taux');
+  if (leads) [leads, taux].forEach(function (c) { c.addEventListener('input', function () {
+    var ins = Math.round(leads.value * taux.value / 100), ecart = 240 - ins, n = Math.abs(ecart);
+    document.getElementById('obj-leads-val').textContent = leads.value.replace(/(\d)(\d{3})$/, '$1\u00a0$2');
+    document.getElementById('obj-taux-val').textContent = taux.value.replace('.', ',') + '\u00a0%';
+    document.getElementById('obj-ins').textContent = ins;
+    document.getElementById('obj-ecart').textContent = n;
+    document.getElementById('obj-ecart-mot').textContent = ecart > 0 ? (n > 1 ? 'inscriptions manquantes' : 'inscription manquante')
+      : ecart === 0 ? 'écart\u00a0: l’objectif est atteint' : (n > 1 ? 'inscriptions' : 'inscription') + ' de plus que l’objectif';
+  }); });
+
   // Mêmes hypothèses que dans l'article : 1 000 demandes, 50 % de rendez-vous fixés, 80 % tenus, 25 % d'inscriptions, 45 000 € de dépenses.
   var r = document.getElementById('simu-contact');
   if (r) r.addEventListener('input', function () {
