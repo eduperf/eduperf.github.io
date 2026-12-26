@@ -151,8 +151,12 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .colonnes h3 + h4 { margin-top: 0.5rem; }
 .colonnes p { margin-top: 0.45rem; font-size: 0.9rem; line-height: 1.42; }
-/* Flèches pour passer d'une colonne à l'autre : sur téléphone seulement */
-.colonnes .pas { display: none; }
+/* Flèches pour passer d'un volet au suivant (colonnes de la méthode, chiffres) : sur téléphone seulement */
+.colonnes .pas, .chiffres .pas { display: none; gap: 0.25rem; position: absolute; right: -0.6rem; margin: 0; }
+.pas a, .pas span { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; }
+.pas a { color: var(--noir); }
+.pas a:hover, .pas a:focus-visible { color: var(--teal); }
+.pas span { color: var(--gris-teal); }
 
 /* Exemple d'évaluation d'un appel : la toile des six étapes et la note, sans cadre. */
 .eval { margin-top: clamp(3.5rem, 6vw, 5.5rem); }
@@ -182,8 +186,8 @@ h1, h2, h3, h4, p { margin: 0; }
   list-style: none; padding: 0; margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem);
 }
-.chiffres strong { display: block; font: 300 clamp(2.6rem, 5.2vw, 4.6rem)/1 var(--sans); letter-spacing: -0.045em; white-space: nowrap; }
-.chiffres span { display: block; margin-top: 0.8rem; max-width: 19rem; font-size: 0.95rem; line-height: 1.4; }
+.chiffres li > strong { display: block; font: 300 clamp(2.6rem, 5.2vw, 4.6rem)/1 var(--sans); letter-spacing: -0.045em; white-space: nowrap; }
+.chiffres li > span { display: block; margin-top: 0.8rem; max-width: 19rem; font-size: 0.95rem; line-height: 1.4; }
 .etapes { list-style: none; display: grid; grid-auto-rows: 1fr; padding: 0; margin: clamp(2.5rem, 5vw, 4.5rem) 0 0; border-bottom: 1px solid var(--gris-teal); }
 .etapes li {
   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr) minmax(0, 1.35fr);
@@ -250,17 +254,16 @@ h1, h2, h3, h4, p { margin: 0; }
   .cover-gauche { gap: 2.5rem; }
   .geant, .defile-piste p { font-size: clamp(3.4rem, 15.5vw, 7rem); }
   .geant { margin-top: 0; }
-  /* Téléphone : un seul chiffre à l'écran, on passe au suivant en glissant le doigt */
+  /* Téléphone : un seul chiffre à l'écran, on passe au suivant en glissant le doigt ou par la flèche */
   .chiffres {
     display: flex; gap: calc(2 * var(--marge));
     margin-inline: calc(-1 * var(--marge)); padding-inline: var(--marge);
     overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marge);
-    -webkit-overflow-scrolling: touch; scrollbar-width: none;
-    counter-reset: chiffre;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-behavior: smooth;
   }
   .chiffres::-webkit-scrollbar { display: none; }
-  .chiffres li { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; counter-increment: chiffre; }
-  .chiffres li::after { content: counter(chiffre) " / 3"; display: block; margin-top: 1rem; font: 500 0.8rem/1 var(--sans); letter-spacing: 0.04em; color: var(--anthracite); }
+  .chiffres li { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: 5rem; }
+  .chiffres .pas { display: flex; top: 0; }
   .etapes li { grid-template-columns: minmax(0, 1fr); row-gap: 0.4rem; }
   .etapes h3 { white-space: normal; }
   .etapes { grid-auto-rows: auto; }
@@ -280,18 +283,14 @@ h1, h2, h3, h4, p { margin: 0; }
   .colonnes::-webkit-scrollbar { display: none; }
   .colonnes > div { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: 5rem; }
   .colonnes h3 { padding-right: 6.5rem; }
-  .colonnes .pas { display: flex; gap: 0.25rem; position: absolute; top: -0.625rem; right: -0.6rem; margin: 0; }
-  .colonnes .pas a, .colonnes .pas span { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; }
-  .colonnes .pas a { color: var(--noir); }
-  .colonnes .pas a:hover, .colonnes .pas a:focus-visible { color: var(--teal); }
-  .colonnes .pas span { color: var(--gris-teal); }
+  .colonnes .pas { display: flex; top: -0.625rem; }
   .eval-toile { max-width: 26rem; }
   .cycle { max-width: 15rem; }
   .c-a { margin-right: 0; }
   .c-texte { padding-right: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html, .colonnes { scroll-behavior: auto; }
+  html, .colonnes, .chiffres { scroll-behavior: auto; }
   .defile-piste { animation: none; }
   .btn { transition: none; }
 }
