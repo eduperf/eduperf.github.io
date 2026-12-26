@@ -171,6 +171,8 @@ h1, h2, h3, h4, p { margin: 0; }
   border-top: 1px solid var(--gris-teal);
 }
 .etapes h3 { font: 300 clamp(1.5rem, 2.35vw, 2.15rem)/1.1 var(--sans); letter-spacing: -0.035em; white-space: nowrap; }
+/* Société derrière la marque, en petit à la suite du nom (« Mezaelle par Heart Key Coaching »). */
+.etapes h3 small { font-size: 0.5em; font-weight: 400; letter-spacing: -0.01em; color: var(--anthracite); white-space: nowrap; }
 .etapes .role { font-weight: 500; font-size: 1rem; line-height: 1.35; }
 .etapes p:not(.role) { font-size: 0.95rem; line-height: 1.45; }
 
