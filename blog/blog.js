@@ -8,8 +8,8 @@
     figures.forEach(function (f) { o.observe(f); });
   } else figures.forEach(function (f) { f.classList.add('vu'); });
 
-  document.querySelectorAll('.v-parcours').forEach(function (g) {
-    var lignes = g.querySelectorAll('.v-ligne'), note = g.querySelector('.v-note');
+  document.querySelectorAll('.v-choix').forEach(function (g) {
+    var lignes = g.querySelectorAll('button'), note = g.querySelector('.v-note');
     lignes.forEach(function (l) {
       function choisir() {
         lignes.forEach(function (x) { x.classList.toggle('actif', x === l); });
@@ -17,6 +17,17 @@
       }
       ['click', 'focus', 'mouseenter'].forEach(function (ev) { l.addEventListener(ev, choisir); });
     });
+  });
+
+  // Une inscription de plus, selon le nombre de rendez-vous (départ : 25 % de transformation).
+  var n = document.getElementById('petits-rdv');
+  if (n) n.addEventListener('input', function () {
+    var rdv = +n.value, ins = rdv / 4, dec = function (x) { return x.toFixed(1).replace('.', ',').replace(',0', ''); };
+    document.getElementById('petits-nb').textContent = rdv;
+    document.getElementById('petits-avant-ins').textContent = 'avec ' + ins + ' inscriptions';
+    document.getElementById('petits-apres').textContent = dec(100 * (ins + 1) / rdv) + '\u00a0%';
+    document.getElementById('petits-apres-ins').textContent = 'avec ' + (ins + 1) + ' inscriptions';
+    document.getElementById('petits-note').textContent = 'Une seule inscription de plus ajoute ' + dec(100 / rdv) + (100 / rdv >= 2 ? ' points.' : ' point.');
   });
 
   // Mêmes hypothèses que dans l'article : 1 000 demandes, 50 % de rendez-vous fixés, 80 % tenus, 25 % d'inscriptions, 45 000 € de dépenses.
