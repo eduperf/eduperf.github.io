@@ -158,14 +158,17 @@ h1, h2, h3, h4, p { margin: 0; }
 .signe-portrait img { flex: none; width: 4.5rem; height: 4.5rem; }
 
 /* ---------- Bandeau qui défile ---------- */
-.defile { overflow: hidden; padding-block: clamp(1rem, 3vw, 2.5rem); }
+/* Le bandeau avance tout seul, et on peut aussi le faire glisser à la main, vers la gauche ou la droite. */
+.defile { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding-block: clamp(1rem, 3vw, 2.5rem); }
+.defile::-webkit-scrollbar { display: none; }
 .defile-piste { display: flex; width: max-content; animation: defile 44s linear infinite; }
 .defile-piste p {
   white-space: nowrap; padding-right: 0.3em;
   font: 300 clamp(3.6rem, 8.6vw, 7.75rem)/1.15 var(--sans);   /* même taille que « Built to convert. » */
   letter-spacing: -0.045em;
 }
-@keyframes defile { to { transform: translateX(-50%); } }
+/* Six exemplaires du texte : la piste avance d'un exemplaire, puis recommence. */
+@keyframes defile { to { transform: translateX(calc(-100% / 6)); } }
 
 /* ---------- Méthode EduClose ---------- */
 .methode-grille { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); }
