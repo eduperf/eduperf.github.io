@@ -111,10 +111,6 @@ h1, h2, h3, h4, p { margin: 0; }
 .c-c { grid-column: 6 / 13; grid-row: 3; aspect-ratio: 4 / 3; margin-top: -36%; z-index: 2; }
 .c-texte { grid-column: 1 / 6; grid-row: 3; align-self: end; padding: 1.5rem 1rem 0 0; }
 .c-texte p { font: 300 clamp(1.1rem, 1.55vw, 1.4rem)/1.3 var(--sans); letter-spacing: -0.01em; }
-/* Signature de la couverture : le portrait, carré comme les autres photos, à gauche du nom */
-.c-signe { display: flex; align-items: center; gap: 0.8rem; margin-top: 1.1rem; }
-.c-signe img { flex: none; width: 4.5rem; height: 4.5rem; }
-.c-texte small { display: block; font: 600 0.75rem/1.3 var(--sans); }
 
 /* ---------- Ce que je fais ---------- */
 .lettre-grille { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
@@ -124,6 +120,9 @@ h1, h2, h3, h4, p { margin: 0; }
 .m-c { grid-column: 7 / 13; grid-row: 3; aspect-ratio: 4 / 3; margin-top: -17%; z-index: 2; }
 .lettre-texte .texte { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 .lettre-texte .signe { margin-top: 2rem; }
+/* Signature de la lettre : le portrait, carré comme les autres photos, à gauche du nom et de la fonction sur deux lignes */
+.signe-portrait { display: flex; align-items: center; gap: 0.9rem; }
+.signe-portrait img { flex: none; width: 4.5rem; height: 4.5rem; }
 
 /* ---------- Bandeau qui défile ---------- */
 .defile { overflow: hidden; padding-block: clamp(1rem, 3vw, 2.5rem); }
@@ -288,9 +287,6 @@ h1, h2, h3, h4, p { margin: 0; }
   .cycle { max-width: 15rem; }
   .c-a { margin-right: 0; }
   .c-texte { padding-right: 0.5rem; }
-  /* Téléphone : la colonne est étroite, la signature tient sur une ligne et déborde sous la photo voisine */
-  .c-signe small { white-space: nowrap; }
-  .c-signe img { width: 3.5rem; height: 3.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html, .colonnes, .chiffres { scroll-behavior: auto; }
