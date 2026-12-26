@@ -63,12 +63,18 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .btn:hover, .btn:focus-visible { background: var(--teal); }
 
-/* ---------- Appel direct : en haut à droite, puis un bouton qui reste à droite quand on descend ---------- */
+/* ---------- Appel direct : en haut à droite, puis des boutons qui restent à droite quand on descend ---------- */
 .appel { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--noir); font: 400 1rem/1 var(--sans); white-space: nowrap; text-decoration: none; transition: color 0.2s ease; }
 .appel:hover, .appel:focus-visible { color: var(--teal); }
 .appel svg, .appel-flottant svg { flex: none; }
-.appel-flottant {
+/* En bas à droite : une invitation, le téléphone, puis le message sur WhatsApp */
+.contact-flottant {
   position: fixed; z-index: 20; right: var(--marge); bottom: max(1.25rem, env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 0.6rem;
+}
+/* Sur ordinateur, les boutons sont remontés pour rester dans le champ de vision. */
+@media (min-width: 60.01em) { .contact-flottant { bottom: 22vh; } }
+.appel-flottant {
   display: inline-flex; align-items: center;
   height: 3.25rem; padding-inline: 1rem;
   border-radius: 999px;
@@ -78,23 +84,37 @@ h1, h2, h3, h4, p { margin: 0; }
   transition: background-color 0.2s ease;
 }
 .appel-flottant:hover, .appel-flottant:focus-visible { background: var(--noir); }
-/* Sur ordinateur, le bouton est remonté pour rester dans le champ de vision. */
-@media (min-width: 60.01em) { .appel-flottant { bottom: 22vh; } }
-/* Le numéro se déplie au survol, sur ordinateur ; sur téléphone, le bouton appelle directement. */
+.invite {
+  display: inline-flex; align-items: center;
+  height: 2.5rem; padding-inline: 1rem;
+  border-radius: 999px;
+  background: var(--noir); color: var(--blanc);
+  font: 500 0.9rem/1 var(--sans); white-space: nowrap; text-decoration: none;
+  box-shadow: 0 0 0 2px var(--blanc);
+  transition: background-color 0.2s ease;
+}
+.invite:hover { background: var(--teal); }
+/* Le libellé se déplie au survol, sur ordinateur ; sur téléphone, le bouton agit directement. */
 .appel-flottant span { max-width: 0; overflow: hidden; opacity: 0; transition: max-width 0.3s ease, margin-left 0.3s ease, opacity 0.2s ease; }
 @media (hover: hover) {
   .appel-flottant:hover span, .appel-flottant:focus-visible span { max-width: 12rem; margin-left: 0.55rem; opacity: 1; }
 }
-/* Il apparaît une fois l'en-tête sorti de l'écran et s'efface en bas de page, où le numéro est écrit en toutes lettres ;
-   sans cette fonction du navigateur, il reste toujours visible. */
+/* Les boutons apparaissent une fois l'en-tête sorti de l'écran et s'effacent en bas de page, où le numéro est écrit
+   en toutes lettres ; l'invitation s'efface plus tôt, après le début de la page. Sans cette fonction du navigateur,
+   les boutons restent toujours visibles, et l'invitation ne s'affiche que sur ordinateur. */
 @keyframes appel-apparait { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
 @keyframes appel-sort { from { filter: opacity(1); pointer-events: auto; } to { filter: opacity(0); pointer-events: none; } }
+@keyframes invite-sort { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
 @supports (animation-timeline: scroll()) {
-  .appel-flottant {
+  .contact-flottant {
     animation: appel-apparait linear both, appel-sort linear both;
     animation-timeline: scroll(root block), scroll(root block);
     animation-range: 5rem 13rem, calc(100% - 46rem) calc(100% - 38rem);
   }
+  .invite { animation: invite-sort linear both; animation-timeline: scroll(root block); animation-range: 60rem 72rem; }
+}
+@supports not (animation-timeline: scroll()) {
+  @media (max-width: 60em) { .invite { display: none; } }
 }
 
 /* ---------- Couverture ---------- */
@@ -405,6 +425,6 @@ h1, h2, h3, h4, p { margin: 0; }
   html, .colonnes, .chiffres { scroll-behavior: auto; }
   .defile-piste { animation: none; }
   .btn { transition: none; }
-  .appel-flottant, .appel-flottant span { transition: none; }
+  .appel-flottant, .appel-flottant span, .invite { transition: none; }
   .menu, .menu::backdrop, .appel, .menu li a { transition: none; }
 }
