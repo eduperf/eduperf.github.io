@@ -263,23 +263,29 @@ h1, h2, h3, h4, p { margin: 0; }
 .fin-mail a:hover, .fin-mail a:focus-visible { color: var(--teal); }
 .fin-contact .btn { margin-top: 1.25rem; }
 
-/* ---------- Inscription à l'article mensuel ---------- */
-.abonnement { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(0.5rem, 2vw, 1.5rem); }
-.abonnement-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 6vw, 6rem); align-items: end; }
-.abonnement-texte { max-width: 26rem; font: 400 clamp(1.35rem, 2.3vw, 1.9rem)/1.2 var(--sans); letter-spacing: -0.015em; text-wrap: balance; }
-.abonnement-form label { display: block; font: 500 0.8rem/1.3 var(--sans); }
-.abonnement-champ { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.4rem; }
+/* ---------- Inscription à l'article mensuel : une ligne discrète au-dessus du pied ---------- */
+.hors-ecran { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.abonnement-grille {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 1rem clamp(2rem, 6vw, 6rem); align-items: start;
+  padding-block: 1.75rem 0.5rem; border-top: 1px solid var(--gris-teal);
+}
+.abonnement-texte { max-width: 24rem; font-size: 0.95rem; line-height: 1.45; }
+.abonnement-champ { display: flex; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--gris-teal); }
+.abonnement-champ:focus-within { border-bottom-color: var(--noir); }
 .abonnement-champ input {
-  flex: 1; min-width: 0; height: 2.9rem; padding: 0;
-  border: 0; border-bottom: 1px solid var(--noir); border-radius: 0;
-  background: transparent; color: var(--noir);
-  font: 400 1rem/1 var(--sans);
+  flex: 1; min-width: 0; padding: 0 0 0.45rem;
+  border: 0; border-radius: 0; background: transparent; color: var(--noir);
+  font: 400 0.95rem/1.45 var(--sans);
   -webkit-appearance: none; appearance: none;
 }
-.abonnement-champ input::placeholder { color: var(--anthracite); opacity: 0.6; }
-.abonnement-champ input:focus { outline: none; border-bottom-color: var(--teal); box-shadow: 0 1px 0 var(--teal); }
-.abonnement-champ .btn { flex: none; border: 0; cursor: pointer; -webkit-appearance: none; appearance: none; }
-.abonnement-note { margin-top: 0.75rem; font-size: 0.8rem; line-height: 1.4; color: var(--anthracite); }
+.abonnement-champ input::placeholder { color: var(--anthracite); opacity: 0.75; }
+.abonnement-champ input:focus { outline: none; }
+.abonnement-champ button {
+  flex: none; padding: 0 0 0.45rem; border: 0; background: none; color: var(--noir); cursor: pointer;
+  font: 500 0.95rem/1.45 var(--sans);
+}
+.abonnement-champ button:hover, .abonnement-champ button:focus-visible { color: var(--teal); }
+.abonnement-note { margin-top: 0.5rem; font-size: 0.75rem; line-height: 1.4; color: var(--anthracite); }
 
 /* ---------- Pied ---------- */
 .footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; padding-block: 2rem 2.5rem; }
@@ -327,8 +333,6 @@ h1, h2, h3, h4, p { margin: 0; }
 @media (max-width: 40em) {
   .appel { width: 2.75rem; height: 2.75rem; padding: 0; justify-content: center; }
   .appel span { display: none; }
-  .abonnement-champ { flex-direction: column; align-items: stretch; gap: 1rem; }
-  .abonnement-champ .btn { justify-content: center; }
   .methode-haut, .eval-grille { grid-template-columns: minmax(0, 1fr); }
   /* Téléphone : une seule colonne de la méthode à l'écran, on passe à la suivante en glissant le doigt ou par la flèche */
   .colonnes {
