@@ -146,6 +146,19 @@ h1, h2, h3, h4, p { margin: 0; }
 .colonnes h3 + h4 { margin-top: 0.5rem; }
 .colonnes p { margin-top: 0.45rem; font-size: 0.9rem; line-height: 1.42; }
 
+/* Exemple d'évaluation d'un appel : la toile des six étapes et la note, sans cadre. */
+.eval { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.eval-note { font: 500 0.9rem/1.4 var(--sans); color: var(--anthracite); }
+.eval-grille { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; margin-top: 1.25rem; }
+.eval-toile svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--sans); }
+.eval-score { display: flex; align-items: baseline; gap: 0.5rem; }
+.eval-score strong { font: 300 clamp(3.6rem, 7vw, 6rem)/0.9 var(--sans); letter-spacing: -0.05em; }
+.eval-score span { color: var(--anthracite); }
+.eval-verdict { margin-top: 0.8rem; font: 400 1.25rem/1.2 var(--sans); letter-spacing: -0.015em; }
+.eval-axes { list-style: none; margin: 1.5rem 0 0; padding: 0; font-size: 0.95rem; }
+.eval-axes li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-top: 1px solid var(--gris-teal); }
+.eval-axes span { white-space: nowrap; color: var(--anthracite); }
+.eval + .colonnes { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
 .methode-photos { align-self: start; margin-top: 1rem; }
 .p-a { width: 86%; aspect-ratio: 4 / 3; }
 .p-a img { object-position: 50% 80%; }
@@ -246,7 +259,8 @@ h1, h2, h3, h4, p { margin: 0; }
   .parcours-haut { align-items: start; }
 }
 @media (max-width: 40em) {
-  .methode-haut, .colonnes { grid-template-columns: minmax(0, 1fr); }
+  .methode-haut, .colonnes, .eval-grille { grid-template-columns: minmax(0, 1fr); }
+  .eval-toile { max-width: 26rem; }
   .cycle { max-width: 15rem; }
   .c-a { margin-right: 0; }
   .c-texte { padding-right: 0.5rem; }
