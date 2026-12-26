@@ -95,6 +95,8 @@ h1, h2, h3, h4, p { margin: 0; }
   letter-spacing: -0.035em;
 }
 .cover-titre span { display: block; }
+/* Les mots liés restent ensemble : la ligne se coupe avant eux, jamais au milieu, sauf si l'écran est plus étroit qu'eux. */
+.cover-titre .lie { display: inline-block; }
 
 .collage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-content: start; }
 .collage figure, .mosaique figure, .methode-photos figure { position: relative; }
