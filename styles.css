@@ -67,7 +67,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .appel { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--noir); font: 400 1rem/1 var(--sans); white-space: nowrap; text-decoration: none; transition: color 0.2s ease; }
 .appel:hover, .appel:focus-visible { color: var(--teal); }
 .appel svg, .appel-flottant svg { flex: none; }
-/* En bas à droite : une invitation, le téléphone, puis le message sur WhatsApp */
+/* En bas à droite : le téléphone, puis le message sur WhatsApp */
 .contact-flottant {
   position: fixed; z-index: 20; right: var(--marge); bottom: max(1.25rem, env(safe-area-inset-bottom));
   display: flex; align-items: center; gap: 0.6rem;
@@ -84,37 +84,21 @@ h1, h2, h3, h4, p { margin: 0; }
   transition: background-color 0.2s ease;
 }
 .appel-flottant:hover, .appel-flottant:focus-visible { background: var(--noir); }
-.invite {
-  display: inline-flex; align-items: center;
-  height: 2.5rem; padding-inline: 1rem;
-  border-radius: 999px;
-  background: var(--noir); color: var(--blanc);
-  font: 500 0.9rem/1 var(--sans); white-space: nowrap; text-decoration: none;
-  box-shadow: 0 0 0 2px var(--blanc);
-  transition: background-color 0.2s ease;
-}
-.invite:hover { background: var(--teal); }
 /* Le libellé se déplie au survol, sur ordinateur ; sur téléphone, le bouton agit directement. */
 .appel-flottant span { max-width: 0; overflow: hidden; opacity: 0; transition: max-width 0.3s ease, margin-left 0.3s ease, opacity 0.2s ease; }
 @media (hover: hover) {
   .appel-flottant:hover span, .appel-flottant:focus-visible span { max-width: 12rem; margin-left: 0.55rem; opacity: 1; }
 }
 /* Les boutons apparaissent une fois l'en-tête sorti de l'écran et s'effacent en bas de page, où le numéro est écrit
-   en toutes lettres ; l'invitation s'efface plus tôt, après le début de la page. Sans cette fonction du navigateur,
-   les boutons restent toujours visibles, et l'invitation ne s'affiche que sur ordinateur. */
+   en toutes lettres ; sans cette fonction du navigateur, ils restent toujours visibles. */
 @keyframes appel-apparait { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
 @keyframes appel-sort { from { filter: opacity(1); pointer-events: auto; } to { filter: opacity(0); pointer-events: none; } }
-@keyframes invite-sort { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
 @supports (animation-timeline: scroll()) {
   .contact-flottant {
     animation: appel-apparait linear both, appel-sort linear both;
     animation-timeline: scroll(root block), scroll(root block);
     animation-range: 5rem 13rem, calc(100% - 46rem) calc(100% - 38rem);
   }
-  .invite { animation: invite-sort linear both; animation-timeline: scroll(root block); animation-range: 60rem 72rem; }
-}
-@supports not (animation-timeline: scroll()) {
-  @media (max-width: 60em) { .invite { display: none; } }
 }
 
 /* ---------- Couverture ---------- */
@@ -335,7 +319,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .hors-ecran { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .abonnement-grille {
   display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 1rem clamp(2rem, 6vw, 6rem); align-items: start;
-  padding-block: 1.75rem 0.5rem; border-top: 1px solid var(--gris-teal);
+  padding-block: 0.5rem;
 }
 .abonnement-texte { max-width: 24rem; font-size: 0.95rem; line-height: 1.45; }
 .abonnement-champ { display: flex; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--gris-teal); }
@@ -425,6 +409,6 @@ h1, h2, h3, h4, p { margin: 0; }
   html, .colonnes, .chiffres { scroll-behavior: auto; }
   .defile-piste { animation: none; }
   .btn { transition: none; }
-  .appel-flottant, .appel-flottant span, .invite { transition: none; }
+  .appel-flottant, .appel-flottant span { transition: none; }
   .menu, .menu::backdrop, .appel, .menu li a { transition: none; }
 }
