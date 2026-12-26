@@ -5,6 +5,9 @@
 .fil { font-size: 0.95rem; margin-bottom: 1.25rem; }
 .fil a { text-underline-offset: 4px; }
 .fil a:hover, .corps a:hover { color: var(--teal); }
+.fil { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.categorie { color: #2F7373; font-weight: 600; }
+.article-infos .categorie { margin-right: 1.25rem; }
 .article-chapo { margin-top: 1.5rem; max-width: 40rem; font: 300 clamp(1.15rem, 1.7vw, 1.4rem)/1.4 var(--sans); letter-spacing: -0.01em; }
 .article-infos { margin-top: 1.25rem; font-size: 0.875rem; color: var(--anthracite); }
 
@@ -24,9 +27,13 @@
 .corps li::marker { color: var(--teal); }
 .corps strong { font-weight: 600; }
 .corps a { text-underline-offset: 3px; }
-.corps table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
-.corps th, .corps td { padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--gris-teal); text-align: left; vertical-align: top; }
+/* Règle n° 1 (Marvin) : dans un tableau, toutes les cases ont la même largeur et la même hauteur. */
+.corps table { display: block; margin: 1.75rem 0 2.25rem; font-size: 0.95rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.corps tbody { display: grid; grid-auto-rows: 1fr; }
+.corps tr { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-bottom: 1px solid var(--gris-teal); }
+.corps th, .corps td { display: flex; align-items: center; padding: 0.6rem 0.75rem 0.6rem 0; text-align: left; }
 .corps th { font-weight: 500; }
+.corps .tableau table { margin: 0; }
 .tableau { margin: -1.25rem 0 2rem; font-size: 0.95rem; }
 .tableau summary { cursor: pointer; color: var(--anthracite); padding-block: 0.5rem; }
 .tableau summary:hover { color: var(--teal); }
@@ -76,6 +83,7 @@ html:not(.js) .v-simu input { display: none; }
   .v-ligne .v-piste { grid-column: 1 / -1; grid-row: 2; }
   .v-ecart { grid-template-columns: 6.5rem minmax(0, 1fr) 3.6rem; gap: 0.6rem; font-size: 0.95rem; }
   .corps { font-size: 1.0625rem; }
+  .corps table { font-size: 0.875rem; }
 }
 
 /* La semaine comparée à l'objectif : la barre est le résultat, le trait vertical l'objectif, le rond la semaine précédente. */
