@@ -89,6 +89,7 @@ h1, h2, h3, h4, p { margin: 0; }
   font: italic 400 clamp(3.6rem, 8.6vw, 7.75rem)/0.96 var(--serif);
   letter-spacing: -0.025em;
   color: var(--noir);
+  margin-top: clamp(1rem, 2.8vw, 2.75rem);   /* un peu sous le haut des photos, sur ordinateur */
 }
 .cover-titre {
   font: 300 clamp(1.9rem, 3.5vw, 3.2rem)/1.08 var(--sans);
@@ -145,6 +146,8 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .colonnes h3 + h4 { margin-top: 0.5rem; }
 .colonnes p { margin-top: 0.45rem; font-size: 0.9rem; line-height: 1.42; }
+/* Flèches pour passer d'une colonne à l'autre : sur téléphone seulement */
+.colonnes .pas { display: none; }
 
 /* Exemple d'évaluation d'un appel : la toile des six étapes et la note, sans cadre. */
 .eval { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
@@ -240,6 +243,7 @@ h1, h2, h3, h4, p { margin: 0; }
   }
   .cover-gauche { gap: 2.5rem; }
   .geant, .defile-piste p { font-size: clamp(3.4rem, 15.5vw, 7rem); }
+  .geant { margin-top: 0; }
   /* Téléphone : un seul chiffre à l'écran, on passe au suivant en glissant le doigt */
   .chiffres {
     display: flex; gap: calc(2 * var(--marge));
@@ -258,14 +262,30 @@ h1, h2, h3, h4, p { margin: 0; }
   .parcours-haut { align-items: start; }
 }
 @media (max-width: 40em) {
-  .methode-haut, .colonnes, .eval-grille { grid-template-columns: minmax(0, 1fr); }
+  .methode-haut, .eval-grille { grid-template-columns: minmax(0, 1fr); }
+  /* Téléphone : une seule colonne de la méthode à l'écran, on passe à la suivante en glissant le doigt ou par la flèche */
+  .colonnes {
+    display: flex; gap: calc(2 * var(--marge));
+    margin-inline: calc(-1 * var(--marge)); padding: 0.75rem var(--marge) 0;
+    margin-top: calc(clamp(2rem, 4vw, 3.5rem) - 0.75rem);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marge);
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-behavior: smooth;
+  }
+  .colonnes::-webkit-scrollbar { display: none; }
+  .colonnes > div { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: 5rem; }
+  .colonnes h3 { padding-right: 6.5rem; }
+  .colonnes .pas { display: flex; gap: 0.25rem; position: absolute; top: -0.625rem; right: -0.6rem; margin: 0; }
+  .colonnes .pas a, .colonnes .pas span { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; }
+  .colonnes .pas a { color: var(--noir); }
+  .colonnes .pas a:hover, .colonnes .pas a:focus-visible { color: var(--teal); }
+  .colonnes .pas span { color: var(--gris-teal); }
   .eval-toile { max-width: 26rem; }
   .cycle { max-width: 15rem; }
   .c-a { margin-right: 0; }
   .c-texte { padding-right: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html, .colonnes { scroll-behavior: auto; }
   .defile-piste { animation: none; }
   .btn { transition: none; }
 }
