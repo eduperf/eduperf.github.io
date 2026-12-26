@@ -89,7 +89,11 @@ h1, h2, h3, h4, p { margin: 0; }
   font: italic 400 clamp(3.6rem, 8.6vw, 7.75rem)/0.96 var(--serif);
   letter-spacing: -0.025em;
   color: var(--noir);
-  margin-top: clamp(1rem, 2.8vw, 2.75rem);   /* un peu sous le haut des photos, sur ordinateur */
+  /* Sur ordinateur, « to convert. » commence juste sous le bord supérieur de la deuxième photo du collage.
+     Largeur du collage = 0,475 × (largeur utile − gouttière) ; bord de la photo = 0,3244 × collage + marge / 3
+     (hauteur de la première photo moins le chevauchement de la deuxième) ; 1,013em = première ligne + haut du « t ». */
+  --collage: calc((min(100vw, 86rem) - 2 * var(--marge) - clamp(2rem, 5vw, 5rem)) * 0.475);
+  margin-top: max(0px, calc(var(--collage) * 0.3244 + var(--marge) / 3 - 1.013em));
 }
 .cover-titre {
   font: 300 clamp(1.9rem, 3.5vw, 3.2rem)/1.08 var(--sans);
@@ -150,9 +154,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .colonnes .pas { display: none; }
 
 /* Exemple d'évaluation d'un appel : la toile des six étapes et la note, sans cadre. */
-.eval { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.eval-note { font: 500 0.9rem/1.4 var(--sans); color: var(--anthracite); }
-.eval-grille { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; margin-top: 1.25rem; }
+.eval { margin-top: clamp(3.5rem, 6vw, 5.5rem); }
+/* Même taille que les titres des colonnes (« 1) Le cadre ») : l'exemple se lit comme un bloc à part. */
+.eval-titre { font: 400 1.25rem/1.2 var(--sans); letter-spacing: -0.015em; }
+.eval-grille { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; margin-top: 1.75rem; }
 .eval-toile svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--sans); }
 .eval-score { display: flex; align-items: baseline; gap: 0.5rem; }
 .eval-score strong { font: 300 clamp(3.6rem, 7vw, 6rem)/0.9 var(--sans); letter-spacing: -0.05em; }
