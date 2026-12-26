@@ -72,8 +72,8 @@ h1, h2, h3, h4, p { margin: 0; }
   position: fixed; z-index: 20; right: var(--marge); bottom: max(1.25rem, env(safe-area-inset-bottom));
   display: flex; align-items: center; gap: 0.6rem;
 }
-/* Sur ordinateur, les boutons sont remontés pour rester dans le champ de vision. */
-@media (min-width: 60.01em) { .contact-flottant { bottom: 22vh; } }
+/* Sur ordinateur, les boutons restent en bas de l'écran (retour du 26 décembre 2026 : à 22vh ils étaient trop hauts). */
+@media (min-width: 60.01em) { .contact-flottant { bottom: 2rem; } }
 .appel-flottant {
   display: inline-flex; align-items: center;
   height: 3.25rem; padding-inline: 1rem;
