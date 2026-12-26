@@ -63,6 +63,31 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .btn:hover, .btn:focus-visible { background: var(--teal); }
 
+/* ---------- Appel direct : en haut à droite, puis un bouton qui reste à droite quand on descend ---------- */
+.appel { gap: 0.55rem; padding-inline: 1.25rem; white-space: nowrap; }
+.appel svg, .appel-flottant svg { flex: none; }
+.appel-flottant {
+  position: fixed; z-index: 20; right: var(--marge); bottom: max(1.25rem, env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center;
+  height: 3.25rem; padding-inline: 1rem;
+  border-radius: 999px;
+  background: var(--noir); color: var(--blanc);
+  font: 500 0.95rem/1 var(--sans); white-space: nowrap; text-decoration: none;
+  box-shadow: 0 0 0 2px var(--blanc), 0 6px 18px rgba(26, 38, 38, 0.18);
+  transition: background-color 0.2s ease;
+}
+.appel-flottant:hover, .appel-flottant:focus-visible { background: var(--teal); }
+/* Le numéro se déplie au survol, sur ordinateur ; sur téléphone, le bouton appelle directement. */
+.appel-flottant span { max-width: 0; overflow: hidden; opacity: 0; transition: max-width 0.3s ease, margin-left 0.3s ease, opacity 0.2s ease; }
+@media (hover: hover) {
+  .appel-flottant:hover span, .appel-flottant:focus-visible span { max-width: 12rem; margin-left: 0.55rem; opacity: 1; }
+}
+/* Il n'apparaît qu'une fois l'en-tête sorti de l'écran ; sans cette fonction du navigateur, il reste toujours visible. */
+@keyframes appel-apparait { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+@supports (animation-timeline: scroll()) {
+  .appel-flottant { animation: appel-apparait linear both; animation-timeline: scroll(root block); animation-range: 5rem 13rem; }
+}
+
 /* ---------- Couverture ---------- */
 .cover { position: relative; isolation: isolate; overflow: hidden; }
 .cover::before {
@@ -270,6 +295,8 @@ h1, h2, h3, h4, p { margin: 0; }
   .parcours-haut { align-items: start; }
 }
 @media (max-width: 40em) {
+  .appel { width: 2.75rem; height: 2.75rem; padding: 0; justify-content: center; }
+  .appel span { display: none; }
   .methode-haut, .eval-grille { grid-template-columns: minmax(0, 1fr); }
   /* Téléphone : une seule colonne de la méthode à l'écran, on passe à la suivante en glissant le doigt ou par la flèche */
   .colonnes {
@@ -292,4 +319,5 @@ h1, h2, h3, h4, p { margin: 0; }
   html, .colonnes, .chiffres { scroll-behavior: auto; }
   .defile-piste { animation: none; }
   .btn { transition: none; }
+  .appel-flottant, .appel-flottant span { transition: none; }
 }
