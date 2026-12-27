@@ -206,7 +206,7 @@ h1, h2, h3, h4, p { margin: 0; }
 
 /* ---------- Bandeau qui défile ---------- */
 /* Le bandeau avance tout seul, et on peut aussi le faire glisser à la main, vers la gauche ou la droite
-   (frise.js ajoute la souris et les deux sens ; pendant qu'on le tient, le défilement automatique s'arrête). */
+   (frise.js ajoute la souris, l’élan et la boucle sans fin ; pendant qu’on le tient, il s’arrête). */
 .defile { cursor: grab; -webkit-user-select: none; user-select: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding-block: clamp(1rem, 3vw, 2.5rem); }
 .defile::-webkit-scrollbar { display: none; }
 .defile.glisse { cursor: grabbing; }
@@ -217,6 +217,11 @@ h1, h2, h3, h4, p { margin: 0; }
   font: 300 clamp(3.6rem, 8.6vw, 7.75rem)/1.15 var(--sans);   /* même taille que « Built to convert. » */
   letter-spacing: -0.045em;
 }
+/* Avec frise.js, c'est le script qui place la piste : plus de début ni de fin, donc jamais de blanc.
+   Le doigt garde le défilement vertical de la page. */
+.defile.pilotee { overflow: hidden; touch-action: pan-y; }
+.defile.pilotee .defile-piste { animation: none; will-change: transform; }
+.defile-piste p[hidden] { display: none; }
 /* Huit exemplaires du texte : la piste avance d'un exemplaire, puis recommence. */
 @keyframes defile { to { transform: translateX(calc(-100% / 8)); } }
 

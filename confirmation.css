@@ -1,0 +1,10 @@
+/* Page de confirmation de l'inscription (merci.html et thank-you.html). Le reste vient de styles.css et de blog.css. */
+.merci { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: end; padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(4rem, 8vw, 7rem); }
+.merci h1 { font-size: clamp(3.6rem, 9vw, 8rem); line-height: 0.9; letter-spacing: -0.055em; margin-left: -0.05em; }
+.merci h1:lang(en) { font-size: clamp(3.6rem, 7vw, 6.3rem); white-space: nowrap; }
+.merci-phrase { margin-top: clamp(1.5rem, 3vw, 2.5rem); font: 300 clamp(1.5rem, 2.3vw, 2.1rem)/1.18 var(--sans); letter-spacing: -0.025em; text-wrap: balance; }
+.merci-detail { margin-top: 1.25rem; max-width: 27rem; }
+.merci figure img { aspect-ratio: 4 / 3; height: auto; }
+.merci .btn { margin-top: 2rem; }
+.suite .grille { padding-top: clamp(1.75rem, 3vw, 2.5rem); }
+@media (max-width: 47em) { .merci { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; } }
