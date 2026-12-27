@@ -103,7 +103,7 @@ h1, h2, h3, h4, p { margin: 0; }
 
 /* ---------- Couverture ---------- */
 .cover { position: relative; isolation: isolate; overflow: hidden; }
-.cover::before {
+.cover::before, .blog-accueil::before {
   content: ""; position: absolute; z-index: -1; inset: 0;
   background:
     radial-gradient(26% 30% at 14% 30%, rgba(61,140,140,0.16) 0%, rgba(61,140,140,0) 100%),
@@ -363,7 +363,7 @@ h1, h2, h3, h4, p { margin: 0; }
 @media (max-width: 60em) {
   .cover-grille, .lettre-grille, .methode-grille, .parcours-haut, .fin-grille, .abonnement-grille { grid-template-columns: minmax(0, 1fr); }
   .footer { padding-bottom: 5.5rem; }
-  .cover::before {
+  .cover::before, .blog-accueil::before {
     background:
       radial-gradient(60% 18% at 22% 14%, rgba(61,140,140,0.16) 0%, rgba(61,140,140,0) 100%),
       radial-gradient(95% 34% at 25% 20%, rgba(168,204,204,0.7) 0%, rgba(168,204,204,0.4) 45%, rgba(168,204,204,0) 100%),
