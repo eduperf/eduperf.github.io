@@ -121,3 +121,10 @@ html:not(.js) .v-simu input { display: none; }
 .v-points i { aspect-ratio: 1; border-radius: 3px; }
 .v-contrats .v-note { min-height: 0; }
 @media (max-width: 40em) { .v-points { grid-template-columns: repeat(8, minmax(0, 1fr)); max-width: 18rem; } }
+
+/* Téléphone et WhatsApp : sur le blog, les pages sont courtes, donc les boutons sont là dès l'arrivée. Ils s'effacent
+   seulement devant l'inscription à la newsletter, qu'ils ne doivent pas couvrir (demande de Marvin, 28 décembre 2026). */
+@supports (animation-timeline: scroll()) {
+  .blog .contact-flottant { animation: appel-sort linear both; animation-timeline: scroll(root block); animation-range: calc(100% - 18rem) calc(100% - 15rem); }
+  @media (min-width: 60.01em) { .blog .contact-flottant { animation-range: calc(100% - 11rem) calc(100% - 8rem); } }
+}
