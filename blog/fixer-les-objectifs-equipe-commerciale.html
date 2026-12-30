@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comment fixer les objectifs d’une équipe commerciale - EduPerf</title>
-<meta name="description" content="Une méthode pour fixer un objectif à partir des places à remplir, vérifier qu’il est faisable et le traduire en actions chaque semaine.">
+<title>Donnez un garde-fou à chaque objectif de volume - EduPerf</title>
+<meta name="description" content="Un objectif d’inscriptions peut pousser à inscrire les mauvaises personnes. Un second chiffre permet de le voir à temps.">
 <link rel="preload" href="/assets/polices/dmsans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/polices/polices.css">
 <link rel="canonical" href="https://eduperf.com/blog/fixer-les-objectifs-equipe-commerciale.html">
@@ -14,14 +14,16 @@
 <meta property="og:site_name" content="EduPerf">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://eduperf.com/blog/fixer-les-objectifs-equipe-commerciale.html">
-<meta property="og:title" content="Comment fixer les objectifs d’une équipe commerciale">
-<meta property="og:description" content="Une méthode pour fixer un objectif à partir des places à remplir, vérifier qu’il est faisable et le traduire en actions chaque semaine.">
+<meta property="og:title" content="Donnez un garde-fou à chaque objectif de volume">
+<meta property="og:description" content="Un objectif d’inscriptions peut pousser à inscrire les mauvaises personnes. Un second chiffre permet de le voir à temps.">
 <meta property="og:image" content="https://eduperf.com/assets/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/styles.css?v=e03164bd">
-<link rel="stylesheet" href="/blog/blog.css?v=927f158c">
+<link rel="stylesheet" href="/blog/blog.css?v=553267ba">
 <script>document.documentElement.className += " js";</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Comment fixer les objectifs d'une équipe commerciale", "articleSection": "Piloter", "inLanguage": "fr", "author": {"@type": "Person", "name": "Marvin Trovato"}, "publisher": {"@type": "Organization", "name": "EduPerf"}}</script>
+<link rel="stylesheet" href="/blog/fiche.css?v=bfb61bf7">
+<link rel="stylesheet" href="/blog/idee.css?v=fa049982">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Donnez un garde-fou à chaque objectif de volume", "articleSection": "Piloter", "inLanguage": "fr", "author": {"@type": "Person", "name": "Marvin Trovato"}, "publisher": {"@type": "Organization", "name": "EduPerf"}}</script>
 </head>
 <body class="blog">
 
@@ -40,7 +42,7 @@
       <li><a href="/#presentation">Présentation</a></li>
       <li><a href="/#methode">La méthode EduClose</a></li>
       <li><a href="/#parcours">Parcours et résultats</a></li>
-      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/blog/">Une idée à tester</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="/#newsletter">Newsletter</a></li>
     </ul><div class="menu-bas">
@@ -52,67 +54,58 @@
   
 <main class="article wrap">
   <article>
-    <p class="fil"><a href="/blog/">Blog</a><span class="categorie">Piloter</span></p>
-    <h1 class="titre">Comment fixer les objectifs d’une équipe commerciale</h1>
-    <p class="article-chapo">Une méthode pour fixer un objectif à partir des places à remplir, vérifier qu’il est faisable et le traduire en actions chaque semaine.</p>
-    <p class="article-infos">Marvin Trovato, 5 minutes de lecture</p>
+    <p class="fil"><a href="/blog/">Une idée à tester</a><span class="categorie">Piloter</span></p>
+    <h1 class="titre">Donnez un garde-fou à chaque objectif de volume</h1>
+    <p class="article-infos">Marvin Trovato, 3 minutes de lecture</p>
     <div class="corps">
-<p>En janvier, la direction annonce l’objectif de l’année : 20 % d’inscriptions en plus. Personne ne demande d’où viennent ces 20 %, ni ce qui doit changer lundi pour les obtenir. En mars, le retard est là et l’équipe se reproche de ne pas avoir assez appelé.</p>
-<h2>Partir du besoin réel</h2>
-<p>Commencez par le nombre d’inscriptions dont votre structure a besoin. Pour une école, ce sont les places ouvertes par formation, moins les étudiants qui poursuivent leur cursus. Pour un organisme de formation, ce sont les places de chaque session. Pour du soutien scolaire, ce sont les familles qui remplaceront celles qui partent.</p>
-<p>Comptez offre par offre. Un total peut être atteint alors qu’une classe reste à moitié vide.</p>
-<h2>Vérifier que l’objectif est faisable</h2>
-<p>Prenons un exemple, avec des chiffres inventés. Un organisme a reçu 2 000 leads l’an dernier, c’est-à-dire 2 000 personnes qui ont laissé leurs coordonnées. Il a signé 200 inscriptions, soit 10 %. Il en veut 240 cette année.</p>
-<figure class="visuel"><figcaption>Faites varier les leads et le taux d’inscription pour atteindre 240 inscriptions</figcaption>
-<div class="v-simu">
-  <label class="v-reglage" for="obj-leads"><span>Leads</span><output id="obj-leads-val" for="obj-leads">2 000</output></label>
-  <input id="obj-leads" type="range" min="1500" max="3000" step="100" value="2000">
-  <label class="v-reglage" for="obj-taux"><span>Taux d’inscription</span><output id="obj-taux-val" for="obj-taux">10 %</output></label>
-  <input id="obj-taux" type="range" min="6" max="16" step="0.5" value="10">
-  <div class="v-resultats" aria-live="polite">
-    <p><strong id="obj-ins">200</strong><span>inscriptions</span></p>
-    <p><strong id="obj-ecart">40</strong><span id="obj-ecart-mot">inscriptions manquantes</span></p>
-  </div>
-</div>
-</figure>
-<details class='tableau'><summary>Voir le tableau</summary><table role="table"><tbody role="rowgroup"><tr role="row"><th role="columnheader"><span>Hypothèse</span></th><th role="columnheader"><span>Leads</span></th><th role="columnheader"><span>Taux d’inscription</span></th><th role="columnheader"><span>Inscriptions</span></th></tr><tr role="row"><td role="cell"><span>Rien ne change</span></td><td role="cell"><span>2 000</span></td><td role="cell"><span>10 %</span></td><td role="cell"><span>200</span></td></tr><tr role="row"><td role="cell"><span>Plus de leads</span></td><td role="cell"><span>2 400</span></td><td role="cell"><span>10 %</span></td><td role="cell"><span>240</span></td></tr><tr role="row"><td role="cell"><span>Meilleur taux</span></td><td role="cell"><span>2 000</span></td><td role="cell"><span>12 %</span></td><td role="cell"><span>240</span></td></tr></tbody></table></details>
-<p>Les 40 inscriptions manquantes doivent venir de quelque part : 2 400 leads au même taux, ou un taux de 12 % avec autant de leads. Si le budget publicitaire ne bouge pas, dites ce qui peut faire monter le taux, par exemple un premier appel plus rapide, moins de rendez-vous manqués ou de meilleures relances.</p>
-<p>Vérifiez ensuite le temps disponible. Si chaque lead demande une heure de travail en moyenne, relances comprises, 2 000 leads représentent 2 000 heures. Avec trois vendeurs présents 44 semaines, cela fait environ 15 heures par semaine pour chacun. Si la moitié des leads arrive en dix semaines, chacun passe à plus de 33 heures par semaine. La question des renforts se pose alors.</p>
-<figure class="visuel"><figcaption>Heures de travail par semaine et par vendeur, dans cet exemple</figcaption>
-<div class="v-choix" role="group" aria-label="Heures par semaine et par vendeur">
-  <button type="button" class="v-ligne" data-note="2 000 heures, partagées entre trois vendeurs sur 44 semaines."><span class="v-nom">Travail étalé sur l’année</span><span class="v-piste"><i class="plein" style="--v:45.5%"></i></span><span class="v-val">15 h</span></button>
-  <button type="button" class="v-ligne actif" data-note="1 000 heures, partagées entre trois vendeurs sur dix semaines."><span class="v-nom">Dix semaines chargées</span><span class="v-piste"><i class="plein" style="--v:100%"></i></span><span class="v-val">33 h</span></button>
-  <p class="v-note" aria-live="polite">1 000 heures, partagées entre trois vendeurs sur dix semaines.</p>
-</div>
-</figure>
-<h2>Écrire un objectif précis</h2>
-<p>La recherche sur le sujet est assez constante : un objectif précis et exigeant donne en général de meilleurs résultats qu’une consigne comme « faites de votre mieux » (<a href="https://knowledge.wharton.upenn.edu/wp-content/uploads/2013/09/13591.pdf">Ordóñez et ses collègues, 2009</a>). Une synthèse d’études publiée en 2011 fait le même constat pour des objectifs de groupe (<a href="https://repub.eur.nl/pub/71355">Kleingeld et ses collègues</a>).</p>
-<p>La méthode SMART sert de liste de contrôle : l’objectif est spécifique, mesurable, atteignable, relié à une priorité et daté. « Développer la formation continue » ne passe pas le test. « Signer 24 inscriptions pour la session du 6 septembre, avant le 20 août » le passe.</p>
-<p>Les OKR, pour « objectifs et résultats clés », servent à fixer un cap. Écrivez une orientation en une phrase, puis deux à quatre résultats qui montrent que vous avancez. Par exemple, l’orientation peut être « devenir plus réactifs avec les familles ». Les résultats seraient alors un premier appel dans la journée et huit rendez-vous tenus sur dix.</p>
-<h2>Traduire le résultat en actions</h2>
-<p>Un vendeur ne décide pas du nombre de signatures de la semaine. Il décide de ses appels, de ses relances et de la préparation de ses rendez-vous. Donnez-lui donc un objectif de résultat, puis un ou deux repères d’activité calculés à partir de cet objectif.</p>
-<p>Le bon repère dépend du temps de décision, entre le premier contact et la signature.</p>
-<ul><li><strong>Quand la décision se prend vite</strong> (cours particulier, atelier, formation de quelques jours) : suivez les demandes traitées et les inscriptions chaque semaine.</li><li><strong>Quand la décision prend des mois</strong> (école, séjour d’une année, contrat avec une entreprise) : suivez les étapes qui précèdent la signature. Supposons qu’un contrat se signe en quatre mois et qu’une discussion sérieuse sur quatre aboutisse. Pour signer 8 contrats d’ici fin juin, il faut avoir ouvert environ 32 discussions avant fin février.</li></ul>
-<figure class="visuel"><figcaption>Exemple fictif : ce que deviennent 32 discussions</figcaption>
-<div class="v-contrats">
-  <p class="v-legende"><span><i class="plein"></i>8 contrats signés</span><span><i class="perdu"></i>24 discussions sans suite</span></p>
-  <div class="v-points" role="img" aria-label="32 discussions, dont 8 aboutissent à un contrat"><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i><i class="perdu"></i></div>
-</div>
-</figure>
-<p>Faut-il aussi découper par jour l’objectif du vendeur ? Deux chercheurs de Harvard ont comparé un objectif quotidien et un objectif mensuel dans des magasins d’électronique suédois (<a href="https://dash.harvard.edu/server/api/core/bitstreams/7312037d-fe9f-6bd4-e053-0100007fdf3b/content">Chung et Narayandas, 2016</a>). Avec l’objectif quotidien, le quart des vendeurs les moins performants a augmenté ses ventes par heure de 18 %. Chez les meilleurs, aucun gain n’a été établi. Les vendeurs ont aussi vendu davantage d’articles peu chers. Les magasins comparés n’avaient pas été tirés au sort, et vendre de l’électronique n’est pas votre métier. Vous pouvez tout de même en tirer une idée à tester : un objectif quotidien pour un vendeur en difficulté, un objectif sur une période plus longue pour un vendeur confirmé.</p>
-<p>À l’échelle de l’année, tenez compte des saisons. Diviser l’objectif annuel par douze crée un retard artificiel en hiver et une avance trompeuse en été. Répartissez plutôt l’objectif selon la part de chaque mois dans vos inscriptions des années passées.</p>
-<h2>Équilibrer le vendeur et l’équipe</h2>
-<p>L’objectif individuel rend le travail de chacun visible. Poussé trop loin, il invite à garder pour soi un dossier qu’un collègue traiterait mieux. La synthèse de 2011 citée plus haut signale ce risque : quand le travail de chacun dépend des autres, des objectifs tournés vers la seule réussite personnelle nuisent au résultat du groupe. Les études sont peu nombreuses, surtout en entreprise, mais elles invitent à la prudence. Ajoutez donc un objectif commun, comme le remplissage d’une session.</p>
-<p>Un objectif par site montre où il manque des inscrits. Un objectif par vendeur permet de parler du travail de chacun. Veillez aussi à l’équité : deux vendeurs qui reçoivent des demandes de qualité différente ne peuvent pas avoir le même objectif.</p>
-<h2>Protéger la qualité</h2>
-<p>Un objectif de volume peut abîmer la vente. Une revue de recherche de 2009 avertit que des objectifs mal dosés peuvent faire négliger le reste et encourager des comportements malhonnêtes (<a href="https://knowledge.wharton.upenn.edu/wp-content/uploads/2013/09/13591.pdf">même article d’Ordóñez</a>). En 1992, la Californie a accusé les ateliers automobiles de l’enseigne américaine Sears de surfacturer leurs clients. L’entreprise a nié toute fraude, mais elle a supprimé les commissions de ses conseillers et leurs objectifs de vente par produit (<a href="https://www.upi.com/Archives/1992/06/22/Sears-takes-auto-service-advisers-off-commission/8572709185600">UPI, 1992</a>).</p>
-<p>Dans l’éducation et la formation privées, le risque équivalent est d’inscrire quelqu’un dans un programme qui ne lui convient pas. Associez donc un garde-fou à chaque objectif de volume : les annulations, ou la présence un mois après le démarrage.</p>
-<h2>Prévoir la révision</h2>
-<p>Fixez à l’avance le moment où vous reverrez l’objectif, par exemple chaque trimestre, et les raisons qui permettront de le changer : une session supprimée, un budget réduit, un départ dans l’équipe. Un mauvais mois ne suffit pas. Si une part du salaire dépend de l’objectif, consultez un spécialiste du droit social avant de le fixer ou de le modifier.</p>
-<h2>Par quoi commencer</h2>
-<p>Prenez votre offre la plus importante. Multipliez les leads attendus par le taux d’inscription de l’an dernier. Comparez le résultat avec les places à remplir : l’écart entre les deux reste à combler. Réunissez l’équipe et demandez-lui d’où peuvent venir les inscriptions manquantes, avant d’annoncer le chiffre.</p>
-<h2>Sources</h2>
-<ul><li>Lisa Ordóñez, Maurice Schweitzer, Adam Galinsky, Max Bazerman, <a href="https://knowledge.wharton.upenn.edu/wp-content/uploads/2013/09/13591.pdf">Goals Gone Wild: The Systematic Side Effects of Over-Prescribing Goal-Setting</a>, 2009 : résumé des recherches sur les objectifs précis, et leurs effets secondaires.</li><li>UPI, <a href="https://www.upi.com/Archives/1992/06/22/Sears-takes-auto-service-advisers-off-commission/8572709185600">Sears takes auto service advisers off commission</a>, 22 juin 1992.</li><li>Ad Kleingeld, Heleen van Mierlo, Lidia Arends, <a href="https://repub.eur.nl/pub/71355">The effect of goal setting on group performance: A meta-analysis</a>, Journal of Applied Psychology, 2011.</li><li>Doug Chung et Das Narayandas, <a href="https://dash.harvard.edu/server/api/core/bitstreams/7312037d-fe9f-6bd4-e053-0100007fdf3b/content">The Effects of Quota Frequency on Sales Force Performance</a>, Harvard Business School, document de travail, décembre 2016. 337 vendeurs, Suède.</li></ul>
+<div class="fait"><b>5 300</b><p>C’est environ le nombre de salariés licenciés par la banque américaine Wells Fargo pour des pratiques de vente interdites, dans un climat de forte pression sur les objectifs.</p><span>De janvier 2011 à mars 2016. Blog de droit financier de l’université Duke, avril 2017.</span></div>
+<p>Les objectifs portaient sur le nombre de produits vendus. Pour les atteindre, des employés ont ouvert des comptes que les clients n’avaient pas demandés : <a href="https://www.cbsnews.com/texas/news/wells-fargo-claws-back-75m-from-execs-sales-scandal">jusqu’à 2 millions</a>, selon CBS News et l’Associated Press.<sup><a href="#s1">1</a></sup> Le <a href="https://www.sec.gov/Archives/edgar/data/72971/000119312517118654/d375947ddefa14a.htm">rapport du conseil d’administration</a> met en cause la pression commerciale exercée par la direction. En septembre 2016, la banque a annoncé la fin de ses objectifs de vente par produit.<sup><a href="#s2">2</a></sup></p>
+<p>Votre organisme n’est pas une banque américaine. Mais le mécanisme peut exister partout : quand un seul chiffre compte, on peut oublier ce qu’il devait mesurer.</p>
+
+<h2>Un objectif précis fonctionne souvent, mais il faut le surveiller</h2>
+<p>Un objectif précis et exigeant donne en général de meilleurs résultats qu’une consigne comme « faites de votre mieux ». La <a href="https://knowledge.wharton.upenn.edu/wp-content/uploads/2013/09/13591.pdf">revue de recherche</a> qui le rappelle avertit aussi du danger. Mal dosé, un objectif peut faire négliger le reste et encourager des comportements malhonnêtes.<sup><a href="#s3">3</a></sup></p>
+<p>L’objectif change aussi ce que l’on vend. Des chercheurs de Harvard ont comparé des objectifs quotidiens et mensuels dans des magasins d’électronique suédois. Avec l’objectif quotidien, les ventes par heure du quart des vendeurs les moins performants ont été supérieures de 18 %. Mais les vendeurs ont aussi vendu <a href="https://dash.harvard.edu/server/api/core/bitstreams/7312037d-fe9f-6bd4-e053-0100007fdf3b/content">davantage d’articles peu chers</a>.<sup><a href="#s4">4</a></sup></p>
+
+<h2>Le risque dans l’éducation et la formation</h2>
+<p>Ici, le danger est d’inscrire quelqu’un dans un programme qui ne lui convient pas. L’inscription compte dans le mois du vendeur. L’annulation arrive plus tard, parfois dans le tableau d’un autre service.</p>
+<p>Le conseil d’EduPerf est donc d’afficher les deux chiffres côte à côte, au même endroit et pour la même personne. Le garde-fou peut être :</p>
+<ul>
+<li><strong>les annulations</strong> avant le démarrage, si la décision se prend vite ;</li>
+<li><strong>la présence un mois après le démarrage</strong>, pour une école ou une formation longue.</li>
+</ul>
+<p>Si vos vendeurs se partagent les dossiers, suivez aussi ces chiffres pour toute l’équipe. Une <a href="https://repub.eur.nl/pub/71355">synthèse de 2011</a> signale que, lorsque le travail de chacun dépend des autres, des objectifs tournés vers la seule réussite personnelle nuisent au résultat du groupe.<sup><a href="#s5">5</a></sup></p>
+
+<h2>Ce que le second chiffre change dans la lecture</h2>
+<p>Prenons un exemple, avec des chiffres inventés. Deux vendeurs ont le même objectif : 20 inscriptions.</p>
+<table role="table"><tbody role="rowgroup"><tr role="row"><th role="columnheader"><span>Sur un trimestre</span></th><th role="columnheader"><span>Vendeur A</span></th><th role="columnheader"><span>Vendeur B</span></th></tr><tr role="row"><td role="cell"><span>Inscriptions signées</span></td><td role="cell"><span>20</span></td><td role="cell"><span>17</span></td></tr><tr role="row"><td role="cell"><span>Annulations</span></td><td role="cell"><span>6</span></td><td role="cell"><span>1</span></td></tr><tr role="row"><td role="cell"><span>Inscriptions qui tiennent</span></td><td role="cell"><span>14</span></td><td role="cell"><span>16</span></td></tr></tbody></table>
+<p>Avec le seul objectif de volume, A a réussi et B a échoué. Avec le garde-fou, B amène plus d’élèves en cours. Cela ne prouve pas que A travaille mal : ses demandes sont peut-être plus difficiles. Mais vous savez maintenant quels appels écouter en premier.</p>
+
+<h2>Quand l’objectif est retiré après coup</h2>
+<p>Wells Fargo n’est pas le premier cas. En 1992, la Californie a accusé les ateliers automobiles de l’enseigne Sears de surfacturer leurs clients. L’entreprise a nié toute fraude, mais elle a <a href="https://www.upi.com/Archives/1992/06/22/Sears-takes-auto-service-advisers-off-commission/8572709185600">supprimé les commissions de ses conseillers</a> et leurs objectifs de vente par produit.<sup><a href="#s6">6</a></sup></p>
+<p>Dans les deux cas, l’entreprise a changé ses règles une fois le problème public. Un garde-fou sert à le voir plus tôt, quand une conversation avec le vendeur suffit encore.</p>
+
+<h2>Ce que ces exemples ne prouvent pas</h2>
+<p>Wells Fargo et Sears sont des cas extrêmes, dans d’autres métiers et un autre pays. L’étude suédoise n’a pas tiré les magasins au sort, et les études sur les objectifs de groupe sont peu nombreuses en entreprise. Ces travaux ne disent pas de supprimer les objectifs. EduPerf en tire un conseil de prudence : suivre un second chiffre à côté de chaque objectif de volume.</p>
+
+<section class="fiche essai" data-suivi="exercice-garde-fou"><h2>À tester dès demain</h2>
+<p class="regle">À côté de l’objectif d’inscriptions de chaque vendeur, affichez ses annulations.</p>
+<dl><div><dt>Qui</dt><dd>Le responsable commercial, qui l’annonce d’abord à toute l’équipe.</dd></div>
+<div><dt>Combien de temps</dt><dd>Un trimestre, sans toucher à l’objectif ni aux primes.</dd></div>
+<div><dt>Le chiffre à suivre</dt><dd>Sur 10 inscriptions signées, combien sont annulées avant le démarrage.</dd></div>
+<div><dt>La décision</dt><dd>Si les annulations montent avec le volume, écoutez les appels avant de relever l’objectif.</dd></div></dl></section>
+<p style="margin-top:1.5rem">Si une part du salaire dépend de l’objectif, consultez un spécialiste du droit social avant d’y ajouter ce chiffre.</p>
+<p><a class="partage-lien" href="mailto:?subject=%C3%80%20tester%20%3A%20donnez%20un%20garde-fou%20%C3%A0%20chaque%20objectif%20de%20volume&amp;body=Bonjour%2C%0D%0A%0D%0AVoici%20une%20id%C3%A9e%20d%27EduPerf%20%C3%A0%20tester%20dans%20l%27%C3%A9quipe%20%3A%20donnez%20un%20garde-fou%20%C3%A0%20chaque%20objectif%20de%20volume.%0D%0A%0D%0Ahttps%3A//eduperf.com/blog/fixer-les-objectifs-equipe-commerciale.html%0D%0A" data-partage="garde-fou">Partager par email</a></p>
+
+<h2>Les sources</h2>
+<ol class="sources">
+<li id="s1"><span>CBS News et Associated Press, <a href="https://www.cbsnews.com/texas/news/wells-fargo-claws-back-75m-from-execs-sales-scandal">article sur le rapport Wells Fargo</a>, 10 avril 2017. La période des licenciements est précisée par le <a href="https://sites.duke.edu/thefinregblog/2017/04/26/phony-accounts-scandal-a-case-study-for-bank-board-directors/">blog de droit financier de l’université Duke</a>.</span></li>
+<li id="s2"><span>Wells Fargo, <a href="https://www.sec.gov/Archives/edgar/data/72971/000119312517118654/d375947ddefa14a.htm">rapport des administrateurs indépendants</a>, déposé auprès de l’autorité boursière américaine, avril 2017.</span></li>
+<li id="s3"><span>Ordóñez, Schweitzer, Galinsky et Bazerman, <a href="https://knowledge.wharton.upenn.edu/wp-content/uploads/2013/09/13591.pdf">Goals Gone Wild</a>, 2009. Revue critique des recherches sur les objectifs.</span></li>
+<li id="s4"><span>Chung et Narayandas, <a href="https://dash.harvard.edu/server/api/core/bitstreams/7312037d-fe9f-6bd4-e053-0100007fdf3b/content">The Effects of Quota Frequency on Sales Force Performance</a>, Harvard Business School, document de travail, décembre 2016. 337 vendeurs.</span></li>
+<li id="s5"><span>Kleingeld, van Mierlo et Arends, <a href="https://repub.eur.nl/pub/71355">The effect of goal setting on group performance</a>, Journal of Applied Psychology, 2011. Résumé consulté.</span></li>
+<li id="s6"><span>UPI, <a href="https://www.upi.com/Archives/1992/06/22/Sears-takes-auto-service-advisers-off-commission/8572709185600">Sears takes auto service advisers off commission</a>, 22 juin 1992.</span></li>
+</ol>
+
     </div>
   </article>
 </main>

@@ -15,6 +15,8 @@
 .question { font-weight: 600; }
 .score { font: 300 2.4rem/1 var(--sans); letter-spacing: -0.045em; white-space: nowrap; }
 .score i { display: inline-block; width: 2.4rem; border-bottom: 1px solid var(--noir); }
+.score:has(i + i) { font-size: 2rem; line-height: 2.4rem; }
+.score:has(i + i) i { width: 1.5rem; }   /* deux réponses à écrire : tout tient dans la case */
 .repere { font-size: 0.95rem; }
 .action { padding-top: 0.9rem; border-top: 1px solid rgba(26, 38, 38, 0.2); }
 .action b { display: block; font-weight: 600; }

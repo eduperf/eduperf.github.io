@@ -104,11 +104,13 @@ html:not(.js) .v-simu input { display: none; }
   .corps table { font-size: 0.8125rem; }
 }
 
-/* La semaine comparée à l'objectif : la barre est le résultat, le trait vertical l'objectif, le rond la semaine précédente. */
+/* La semaine comparée à l'objectif : la barre foncée est le résultat, la barre claire la semaine précédente, le trait vertical l'objectif. */
 .v-piste b { position: absolute; }
 .v-piste .but { left: 83.33%; top: -0.4rem; bottom: -0.4rem; width: 2px; background: var(--noir); }
-.v-piste .avant { top: 50%; width: 0.75rem; height: 0.75rem; margin: -0.375rem 0 0 -0.375rem; border-radius: 50%; background: var(--blanc); border: 2px solid var(--noir); }
-.v-legende .avant { border-radius: 50%; border: 2px solid var(--noir); }
+.v-piste .avant { left: 0; bottom: 0; height: 0.5rem; background: var(--teal-light); border-radius: 0 3px 3px 0; }
+.v-semaine .v-piste { height: 1.75rem; }
+.v-semaine .v-piste i { bottom: 0.65rem; }
+.v-legende .avant { background: var(--teal-light); }
 .v-legende .but { width: 2px; border-radius: 0; background: var(--noir); }
 /* La revue de trente minutes */
 .v-temps { display: flex; gap: 2px; }
